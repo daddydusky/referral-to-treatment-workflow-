@@ -1,0 +1,148 @@
+NHS Referral to Treatment (RTT) Waiting List Analysis – December 2025
+
+Project Overview:
+This project presents an end‑to‑end analysis of NHS Referral to Treatment (RTT)
+waiting list data for December 2025, highlighting operational pressures across 
+NHS providers and specialties.
+
+The analysis focuses on key performance questions:
+
+Which NHS trusts have the largest waiting lists?
+Which trusts are furthest from the 18‑week RTT target?
+Which specialties are driving the national backlog?
+Where are the longest patient waits (52+ weeks) occurring?
+This workflow mirrors the approach used by healthcare performance analysts,
+combining SQL, Excel, R, and Power BI to derive actionable insights.
+
+Dataset:
+The dataset is based on publicly available RTT waiting time statistics 
+published by NHS England.
+It contains provider‑ and specialty‑level metrics for December 2025.
+
+--Column	Description:
+
+Provider Code	Unique identifier for NHS Trust
+Provider Name	NHS Trust name
+Treatment Function	Clinical specialty
+Incomplete Pathways	Total number of patients waiting
+% Within 18 Weeks	Percentage treated within 18 weeks
+Median Waiting Time	Median waiting time (weeks)
+Total 52+ Weeks	Patients waiting longer than 52 weeks
+Workflow Overview
+
+1. Data Acquisition
+Raw RTT data was sourced from the official NHS statistical publication for
+December 2025.
+The dataset contained issues such as text formatting, numeric separators,
+suppressed cells, and mixed data types,
+which required cleaning prior to analysis.
+
+2. Data Cleaning (SQL – PostgreSQL)
+Data cleaning was performed in PostgreSQL, addressing:
+
+Removal of formatting characters in numeric fields
+Standardization of suppressed values (*, –, -) to NULL
+Conversion of columns to appropriate numeric data types
+The cleaned dataset was stored in the PostgreSQL table rtt_dec_2025_clean.
+
+3. Provider‑Level Analysis
+Aggregated Total rows (covering all specialties) were analyzed to assess overall
+performance by provider, including total waiting list size, number of long‑wait
+patients (52+ weeks), and average RTT compliance.
+
+4. Specialty‑Level Analysis
+Provider‑specific rows were aggregated by specialty (excluding “Total”) to
+identify which clinical areas drive the largest national backlog.
+High‑pressure specialties typically include:
+
+Trauma & Orthopaedics
+Ophthalmology
+General Surgery
+ENT
+
+5. Advanced Metrics
+Additional indicators were calculated to measure operational pressure.
+
+Long Wait Ratio
+Portion of a provider’s waiting list exceeding 52 weeks:
+
+[ \text{long_wait_ratio} = \frac{\text{long_waiters}}{\text{waiting_list}} ]
+
+This metric highlights trusts where long waits make up a significant
+share of the backlog.
+
+6. Statistical Analysis (R)
+Using R, correlations and statistical relationships were explored between 
+waiting list size, performance against the 18‑week target, and other factors.
+Scatter plots and summary statistics were used to 
+identify patterns and outliers among trusts.
+
+7. Data Export
+Processed data was exported from PostgreSQL to CSV format for reporting and
+dashboard visualization in Power BI:
+
+provider_summary.csv
+specialty_summary.csv
+national_specialty_summary.csv
+
+8. Dashboard Development (Power BI)
+An interactive Power BI dashboard visualizes provider and specialty performance,
+offering drill‑downs and comparative benchmarks.
+
+---Dashboard Highlights
+
+1.National KPIs: Total backlog, 52+ week patients, 
+
+2.Provider Performance: Largest waiting lists, lowest performance rates, 
+
+3.Specialty Analysis: Backlog by specialty 
+
+---Key Insights
+1.Waiting list pressure is concentrated in a small number of high‑volume specialties.
+
+2.A subset of providers maintains strong RTT performance despite large lists.
+
+3.Long waits (52+ weeks) are unevenly distributed across providers.
+
+4.Specialty‑level demand strongly influences overall RTT outcomes.
+
+----Tools & Technologies
+
+Tool                     	Purpose
+PostgreSQL: ||Data cleaning, transformation, and aggregation
+                    SQL	Analytical queries and metric generation
+Excel:	   ||Preliminary data review and formatting
+
+R	:         || Statistical correlation and trend analysis
+
+Power BI:	 ||Interactive dashboard creation and visualization
+
+---Skills Demonstrated:
+
+-Data cleaning and preprocessing
+-SQL‑based analysis and aggregation
+-Healthcare performance analytics
+-Data modeling and metric design
+-Statistical exploration (R)
+-Dashboard design and storytelling (Power BI)
+-Project Structure
+
+
+RTT-Waiting-List-Analysis/
+│
+├── data/
+│   ├── rtt_dec_2025_raw.csv
+│   └── rtt_dec_2025_clean.csv
+│
+├── sql/
+│   ├── data_cleaning.sql
+│   ├── provider_analysis.sql
+│   └── specialty_analysis.sql
+│
+├── r/
+│   └── correlation_analysis.R
+│
+├── powerbi/
+│   └── rtt_dashboard.pbix
+│
+└── README.md
